@@ -27,7 +27,7 @@ def get_normiert_trace(jahre):
 # 2. GRAFIK-OBJEKT ERSTELLEN
 fig = go.Figure()
 
-# Wir erstellen Datensätze für alle drei Zeiträume (alle zunächst unsichtbar außer 20J)
+# Datensätze für alle drei Zeiträume (alle zunächst unsichtbar außer 20J)
 perioden = [20, 10, 5]
 for jahre in perioden:
     df_n = get_normiert_trace(jahre)
@@ -35,8 +35,7 @@ for jahre in perioden:
     for col in df_n.columns:
         fig.add_trace(go.Scatter(x=df_n.index, y=df_n[col], name=col, visible=visible))
 
-# 3. INTERAKTIVE BUTTONS (UpdateMenus) - Korrigierte Version
-# --- DIESER TEIL HAT GEFEHLT: Variablen definieren ---
+# 3. INTERAKTIVE BUTTONS (UpdateMenus)
 max_date = df.index.max()
 start_20j = max_date - timedelta(days=20 * 365)
 start_10j = max_date - timedelta(days=10 * 365)
