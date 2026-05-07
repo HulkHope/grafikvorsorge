@@ -67,6 +67,6 @@ fig.update_layout(
 fig.add_hline(y=100, line_dash="dash", line_color="black")
 
 # In Spyder ausführen
-fig.show()
+# fig.show() würde nur in spyder selbst gebraucht.
 st.plotly_chart(fig) # Zeigt deine Plotly-Grafik an
 st.write(df)  
