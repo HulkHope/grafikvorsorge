@@ -40,7 +40,7 @@ fig.update_layout(
     updatemenus=[
         dict(
             type="buttons",
-            direction="right",  # 'right' oder 'left' statt 'horizontal'
+            direction="right",
             active=0,
             x=0.5,
             xanchor="center",
@@ -48,13 +48,16 @@ fig.update_layout(
             buttons=[
                 dict(label="20 Jahre", method="update",
                      args=[{"visible": [True]*4 + [False]*4 + [False]*4},
-                           {"title": "Vergleich: Letzte 20 Jahre"}]),
+                           {"title": "Vergleich: Letzte 20 Jahre",
+                            "xaxis.range": [start_20j, max_date]}]),
                 dict(label="10 Jahre", method="update",
                      args=[{"visible": [False]*4 + [True]*4 + [False]*4},
-                           {"title": "Vergleich: Letzte 10 Jahre"}]),
+                           {"title": "Vergleich: Letzte 10 Jahre",
+                            "xaxis.range": [start_10j, max_date]}]),
                 dict(label="5 Jahre", method="update",
                      args=[{"visible": [False]*4 + [False]*4 + [True]*4},
-                           {"title": "Vergleich: Letzte 5 Jahre"}]),
+                           {"title": "Vergleich: Letzte 5 Jahre",
+                            "xaxis.range": [start_5j, max_date]}]),
             ],
         )
     ],
