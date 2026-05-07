@@ -36,6 +36,13 @@ for jahre in perioden:
         fig.add_trace(go.Scatter(x=df_n.index, y=df_n[col], name=col, visible=visible))
 
 # 3. INTERAKTIVE BUTTONS (UpdateMenus) - Korrigierte Version
+# --- DIESER TEIL HAT GEFEHLT: Variablen definieren ---
+max_date = df.index.max()
+start_20j = max_date - timedelta(days=20 * 365)
+start_10j = max_date - timedelta(days=10 * 365)
+start_5j = max_date - timedelta(days=5 * 365)
+
+# 3. INTERAKTIVE BUTTONS (UpdateMenus)
 fig.update_layout(
     updatemenus=[
         dict(
@@ -64,7 +71,8 @@ fig.update_layout(
     template="plotly_white",
     hovermode="x unified",
     title="Vergleich Vorsorgefonds (Basis 100)",
-    yaxis_title="Index (Start = 100)"
+    yaxis_title="Index (Start = 100)",
+    xaxis_range=[start_20j, max_date] # Setzt den Standard-Zoom beim Laden
 )
 
 fig.add_hline(y=100, line_dash="dash", line_color="black")
